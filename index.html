@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TITAN — Athlete Training Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --white: #F0F0EC;
+  --gold: #C8A84B;
+  --red: #D63031;
+  --blue: #2D6BE4;
+  --gray: #888;
+  --card: #111;
+  --border: #222;
+  --green: #00B894;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+/* Noise overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.4;
+}
+
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 80px; }
+
+/* Hero */
+.hero {
+  padding: 60px 0 50px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 50px;
+  animation: fadeIn 0.6s ease both;
+}
+
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(56px, 12vw, 110px);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+
+.hero-title span { color: var(--gold); }
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+
+.meta-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* Principles */
+.principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  margin-bottom: 60px;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+
+.principle {
+  background: var(--black);
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.principle-icon {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.principle-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.principle-desc { font-size: 11px; color: var(--gray); line-height: 1.4; }
+
+/* Section */
+.section { margin-bottom: 60px; animation: fadeUp 0.6s ease 0.2s both; }
+
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Day card */
+.day-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.day-card:hover { border-color: rgba(200,168,75,0.3); }
+
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.day-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--border);
+  padding: 20px 24px;
+  line-height: 1;
+  min-width: 90px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+  transition: color 0.3s;
+}
+
+.day-card:hover .day-number { color: var(--gold); }
+
+.day-info {
+  padding: 20px 24px;
+  flex: 1;
+}
+
+.day-type {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.day-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.day-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tag {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid;
+}
+
+.tag-strength { border-color: var(--red); color: var(--red); }
+.tag-power { border-color: var(--gold); color: var(--gold); }
+.tag-mobility { border-color: var(--blue); color: var(--blue); }
+.tag-core { border-color: var(--green); color: var(--green); }
+
+.day-toggle {
+  padding: 20px 24px;
+  color: var(--gray);
+  font-size: 18px;
+  transition: transform 0.3s;
+}
+
+.day-card.open .day-toggle { transform: rotate(180deg); }
+
+.day-body {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 0;
+}
+
+.day-card.open .day-body { display: block; }
+
+/* Warmup / Cooldown */
+.phase-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gray);
+  padding: 12px 24px 8px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+}
+
+/* Exercise table */
+.ex-table { width: 100%; border-collapse: collapse; }
+
+.ex-table thead tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.ex-table thead th {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+  padding: 10px 16px;
+  text-align: left;
+  font-weight: 500;
+}
+
+.ex-table thead th:first-child { padding-left: 24px; }
+.ex-table thead th:last-child { padding-right: 24px; }
+
+.ex-row {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.2s;
+}
+
+.ex-row:hover { background: rgba(255,255,255,0.02); }
+.ex-row:last-child { border-bottom: none; }
+
+.ex-table td {
+  padding: 12px 16px;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.ex-table td:first-child { padding-left: 24px; }
+.ex-table td:last-child { padding-right: 24px; }
+
+.ex-name { font-weight: 600; }
+.ex-note { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+.sets-reps {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.rest { color: var(--gray); font-size: 12px; white-space: nowrap; }
+.tempo { font-size: 11px; color: #555; font-family: monospace; }
+
+.intensity-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-left: 6px;
+}
+
+/* Notes box */
+.notes-box {
+  margin: 0;
+  padding: 16px 24px;
+  background: rgba(200,168,75,0.05);
+  border-top: 1px solid rgba(200,168,75,0.15);
+}
+
+.notes-title {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.notes-text { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+/* Progression */
+.progression-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 50px;
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+
+.prog-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 20px;
+}
+
+.prog-week {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.prog-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.prog-desc { font-size: 12px; color: var(--gray); line-height: 1.5; }
+
+/* Tempo legend */
+.tempo-legend {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 24px;
+  margin-bottom: 50px;
+  animation: fadeUp 0.6s ease 0.35s both;
+}
+
+.tempo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-top: 16px; }
+
+.tempo-item { }
+.tempo-code {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+.tempo-desc { font-size: 12px; color: var(--gray); margin-top: 4px; line-height: 1.4; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 600px) {
+  .ex-table thead { display: none; }
+  .ex-table td { display: block; padding: 4px 16px; }
+  .ex-table td:first-child { padding-top: 12px; padding-left: 20px; }
+  .ex-table td:last-child { padding-bottom: 12px; }
+  .ex-row { border-bottom: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">Athlete Performance Program</div>
+    <div class="hero-title">TRAIN<br>LIKE A<br><span>TITAN</span></div>
+    <div class="hero-meta">
+      <div class="meta-item"><div class="meta-dot"></div> 4 Days / Week</div>
+      <div class="meta-item"><div class="meta-dot"></div> 45–60 Min / Session</div>
+      <div class="meta-item"><div class="meta-dot"></div> Intermediate–Advanced</div>
+      <div class="meta-item"><div class="meta-dot"></div> Strength + Power</div>
+    </div>
+  </div>
+
+  <!-- Principles -->
+  <div class="principles">
+    <div class="principle">
+      <div class="principle-icon">⚡</div>
+      <div class="principle-label">Explosive</div>
+      <div class="principle-desc">Train fast, move fast</div>
+    </div>
+    <div class="principle">
+      <div class="principle-icon">🏋️</div>
+      <div class="principle-label">Strong</div>
+      <div class="principle-desc">Quality over quantity</div>
+    </div>
+    <div class="principle">
+      <div class="principle-icon">🎯</div>
+      <div class="principle-label">Athletic</div>
+      <div class="principle-desc">Performance first</div>
+    </div>
+    <div class="principle">
+      <div class="principle-icon">🔄</div>
+      <div class="principle-label">Progressing</div>
+      <div class="principle-desc">Weekly overload</div>
+    </div>
+    <div class="principle">
+      <div class="principle-icon">🛡️</div>
+      <div class="principle-label">Durable</div>
+      <div class="principle-desc">Joints first, always</div>
+    </div>
+  </div>
+
+  <!-- Tempo Legend -->
+  <div class="tempo-legend">
+    <div class="section-label">Understanding Tempo</div>
+    <div class="tempo-grid">
+      <div class="tempo-item">
+        <div class="tempo-code">X-0-1-0</div>
+        <div class="tempo-desc"><strong>Explosive Push/Pull</strong><br>Maximal speed up, no pause</div>
+      </div>
+      <div class="tempo-item">
+        <div class="tempo-code">3-1-1-0</div>
+        <div class="tempo-desc"><strong>Strength Focus</strong><br>3s eccentric, 1s pause, fast up</div>
+      </div>
+      <div class="tempo-item">
+        <div class="tempo-code">2-0-1-0</div>
+        <div class="tempo-desc"><strong>Standard</strong><br>Controlled down, smooth up</div>
+      </div>
+      <div class="tempo-item">
+        <div class="tempo-code">1-0-X-0</div>
+        <div class="tempo-desc"><strong>Power</strong><br>Fast eccentric, explosive up</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:11px;color:var(--gray)">Format: Eccentric — Pause — Concentric — Pause at top</div>
+  </div>
+
+  <!-- Weekly Schedule -->
+  <div class="section">
+    <div class="section-label">Weekly Layout</div>
+    <div class="section-title">The Program</div>
+
+    <!-- DAY 1 -->
+    <div class="day-card" onclick="toggle(this)">
+      <div class="day-header">
+        <div class="day-number">01</div>
+        <div class="day-info">
+          <div class="day-type">Monday — Heavy</div>
+          <div class="day-name">Lower Body Strength + Explosive Power</div>
+          <div class="day-tags">
+            <span class="tag tag-strength">Strength</span>
+            <span class="tag tag-power">Power</span>
+            <span class="tag tag-core">Core</span>
+          </div>
+        </div>
+        <div class="day-toggle">▼</div>
+      </div>
+      <div class="day-body">
+        <div class="phase-label">Warm-Up — 8 min</div>
+        <table class="ex-table">
+          <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Tempo</th></tr></thead>
+          <tbody>
+            <tr class="ex-row"><td><div class="ex-name">Hip 90/90 Rotations</div></td><td class="sets-reps">2 × 8/side</td><td class="rest">30s</td><td class="tempo">Controlled</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Glute Bridge Hold</div></td><td class="sets-reps">2 × 10s hold</td><td class="rest">20s</td><td class="tempo">—</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Lateral Band Walk</div></td><td class="sets-reps">2 × 12/side</td><td class="rest">30s</td><td class="tempo">Slow</td></tr>
+          </tbody>
+        </table>
+        <div class="phase-label">Main Work — 40 min</div>
+        <table class="ex-table">
+          <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Tempo</th></tr></thead>
+          <tbody>
+            <tr class="ex-row"><td><div class="ex-name">Back Squat</div><div class="ex-note">Heavy — stay 2 reps from failure</div></td><td class="sets-reps">4 × 4–5</td><td class="rest">3 min</td><td class="tempo">3-1-X-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Box Jump</div><div class="ex-note">Max effort — full reset between reps</div></td><td class="sets-reps">4 × 4</td><td class="rest">2 min</td><td class="tempo">X-0-X-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Romanian Deadlift</div><div class="ex-note">Feel hamstring stretch, not weight limit</div></td><td class="sets-reps">3 × 6</td><td class="rest">2 min</td><td class="tempo">3-1-1-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Bulgarian Split Squat</div><div class="ex-note">Rear foot elevated — control descent</div></td><td class="sets-reps">3 × 6/side</td><td class="rest">90s</td><td class="tempo">3-0-1-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Pallof Press</div><div class="ex-note">Anti-rotation — slow and deliberate</div></td><td class="sets-reps">3 × 10/side</td><td class="rest">60s</td><td class="tempo">2-2-2-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Ab Wheel Rollout</div><div class="ex-note">Full extension only if form holds</div></td><td class="sets-reps">3 × 8</td><td class="rest">60s</td><td class="tempo">3-0-2-0</td></tr>
+          </tbody>
+        </table>
+        <div class="notes-box">
+          <div class="notes-title">Coach Notes</div>
+          <div class="notes-text">Prioritize squat depth and knee tracking. Superset box jumps BEFORE squat sets to prime CNS. Never grind a rep — leave 2 reps in the tank. Progress squat by 2.5kg/week when all reps are clean.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-card" onclick="toggle(this)">
+      <div class="day-header">
+        <div class="day-number">02</div>
+        <div class="day-info">
+          <div class="day-type">Tuesday — Heavy</div>
+          <div class="day-name">Upper Body Pull Dominant + Shoulder Health</div>
+          <div class="day-tags">
+            <span class="tag tag-strength">Strength</span>
+            <span class="tag tag-mobility">Shoulder</span>
+            <span class="tag tag-core">Core</span>
+          </div>
+        </div>
+        <div class="day-toggle">▼</div>
+      </div>
+      <div class="day-body">
+        <div class="phase-label">Warm-Up — 8 min</div>
+        <table class="ex-table">
+          <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Tempo</th></tr></thead>
+          <tbody>
+            <tr class="ex-row"><td><div class="ex-name">Band Pull-Apart</div></td><td class="sets-reps">3 × 15</td><td class="rest">30s</td><td class="tempo">Controlled</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Wall Slide</div></td><td class="sets-reps">2 × 10</td><td class="rest">30s</td><td class="tempo">Slow</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Dead Hang</div><div class="ex-note">Passive hang, decompress the shoulder</div></td><td class="sets-reps">2 × 20s</td><td class="rest">30s</td><td class="tempo">—</td></tr>
+          </tbody>
+        </table>
+        <div class="phase-label">Main Work — 40 min</div>
+        <table class="ex-table">
+          <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Tempo</th></tr></thead>
+          <tbody>
+            <tr class="ex-row"><td><div class="ex-name">Weighted Pull-Up</div><div class="ex-note">Add weight when 5 reps feel easy</div></td><td class="sets-reps">5 × 4–5</td><td class="rest">3 min</td><td class="tempo">3-1-X-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Chest-Supported DB Row</div><div class="ex-note">Squeeze scapula at top, no shrugging</div></td><td class="sets-reps">4 × 8</td><td class="rest">2 min</td><td class="tempo">2-1-1-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Single-Arm Landmine Row</div><div class="ex-note">Hinge position, elbow close to body</div></td><td class="sets-reps">3 × 8/side</td><td class="rest">90s</td><td class="tempo">2-1-X-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Face Pull (Cable / Band)</div><div class="ex-note">External rotation emphasis — SLOW</div></td><td class="sets-reps">3 × 15</td><td class="rest">60s</td><td class="tempo">2-2-2-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Incline DB Press</div><div class="ex-note">Controlled — not max effort</div></td><td class="sets-reps">3 × 8</td><td class="rest">90s</td><td class="tempo">3-0-1-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Copenhagen Plank</div><div class="ex-note">Hip adductor — hold stable</div></td><td class="sets-reps">3 × 20s/side</td><td class="rest">60s</td><td class="tempo">—</td></tr>
+          </tbody>
+        </table>
+        <div class="notes-box">
+          <div class="notes-title">Coach Notes</div>
+          <div class="notes-text">Pull-ups are the priority — everything else supports them. Pull 3:1 ratio to push every week. Face pulls are non-negotiable for shoulder longevity. If pull-up form breaks, reduce reps before adding weight.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 3 — Rest/Active -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number" style="color:#333">03</div>
+        <div class="day-info">
+          <div class="day-type">Wednesday</div>
+          <div class="day-name" style="color:var(--gray)">Active Recovery / Swimming / Mobility</div>
+          <div class="day-tags">
+            <span class="tag tag-mobility">Recovery</span>
+          </div>
+        </div>
+        <div class="day-toggle" style="opacity:0">▼</div>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="day-card" onclick="toggle(this)">
+      <div class="day-header">
+        <div class="day-number">04</div>
+        <div class="day-info">
+          <div class="day-type">Thursday — Power</div>
+          <div class="day-name">Full Body Power + Athleticism</div>
+          <div class="day-tags">
+            <span class="tag tag-power">Power</span>
+            <span class="tag tag-strength">Speed</span>
+            <span class="tag tag-core">Core</span>
+          </div>
+        </div>
+        <div class="day-toggle">▼</div>
+      </div>
+      <div class="day-body">
+        <div class="phase-label">Warm-Up — 8 min</div>
+        <table class="ex-table">
+          <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Tempo</th></tr></thead>
+          <tbody>
+            <tr class="ex-row"><td><div class="ex-name">Squat Jump (bodyweight)</div></td><td class="sets-reps">2 × 5</td><td class="rest">45s</td><td class="tempo">X</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Arm Circles + T-Spine Rotation</div></td><td class="sets-reps">2 × 10/side</td><td class="rest">20s</td><td class="tempo">Slow</td></tr>
+          </tbody>
+        </table>
+        <div class="phase-label">Main Work — 40 min</div>
+        <table class="ex-table">
+          <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Tempo</th></tr></thead>
+          <tbody>
+            <tr class="ex-row"><td><div class="ex-name">Power Clean or Hang Clean</div><div class="ex-note">If no access: DB Snatch instead</div></td><td class="sets-reps">4 × 3</td><td class="rest">3 min</td><td class="tempo">X-0-X-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Trap Bar Deadlift</div><div class="ex-note">Moderate load — crisp, fast pulls</div></td><td class="sets-reps">4 × 5</td><td class="rest">2.5 min</td><td class="tempo">1-0-X-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Med Ball Slam</div><div class="ex-note">Full overhead — max power each rep</div></td><td class="sets-reps">4 × 5</td><td class="rest">90s</td><td class="tempo">X</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Depth Drop → Jump</div><div class="ex-note">Step off box, absorb + rebound fast</div></td><td class="sets-reps">3 × 4</td><td class="rest">2 min</td><td class="tempo">X-0-X-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Chin-Up (supinated)</div><div class="ex-note">Bodyweight, controlled negative</div></td><td class="sets-reps">3 × 6</td><td class="rest">2 min</td><td class="tempo">3-0-X-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Suitcase Carry</div><div class="ex-note">Anti-lateral flexion — walk tall</div></td><td class="sets-reps">3 × 30m/side</td><td class="rest">60s</td><td class="tempo">—</td></tr>
+          </tbody>
+        </table>
+        <div class="notes-box">
+          <div class="notes-title">Coach Notes</div>
+          <div class="notes-text">This is your most athletic day — treat it like practice. Quality of movement over everything. Every rep should feel like your best effort. Do NOT do this day tired — reschedule if needed.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 5 -->
+    <div class="day-card" onclick="toggle(this)">
+      <div class="day-header">
+        <div class="day-number">05</div>
+        <div class="day-info">
+          <div class="day-type">Saturday — Moderate</div>
+          <div class="day-name">Upper Body Push + Pull Balance + Shoulder Armor</div>
+          <div class="day-tags">
+            <span class="tag tag-strength">Strength</span>
+            <span class="tag tag-mobility">Shoulder</span>
+            <span class="tag tag-core">Core</span>
+          </div>
+        </div>
+        <div class="day-toggle">▼</div>
+      </div>
+      <div class="day-body">
+        <div class="phase-label">Warm-Up — 8 min</div>
+        <table class="ex-table">
+          <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Tempo</th></tr></thead>
+          <tbody>
+            <tr class="ex-row"><td><div class="ex-name">Scapular Pull-Up</div></td><td class="sets-reps">2 × 10</td><td class="rest">30s</td><td class="tempo">Controlled</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Rotator Cuff ER (band)</div></td><td class="sets-reps">2 × 15/side</td><td class="rest">20s</td><td class="tempo">Slow</td></tr>
+          </tbody>
+        </table>
+        <div class="phase-label">Main Work — 40 min</div>
+        <table class="ex-table">
+          <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Tempo</th></tr></thead>
+          <tbody>
+            <tr class="ex-row"><td><div class="ex-name">Strict Press (Barbell)</div><div class="ex-note">No leg drive — shoulder integrity</div></td><td class="sets-reps">4 × 5</td><td class="rest">2.5 min</td><td class="tempo">2-1-1-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Pull-Up (bodyweight)</div><div class="ex-note">Slow negative emphasis today</div></td><td class="sets-reps">4 × 6</td><td class="rest">2 min</td><td class="tempo">4-0-X-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Cable Row (neutral grip)</div><div class="ex-note">Pause at chest — full stretch</div></td><td class="sets-reps">3 × 10</td><td class="rest">90s</td><td class="tempo">2-1-1-1</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Push-Up Variations</div><div class="ex-note">Archer or ring push-up preferred</div></td><td class="sets-reps">3 × 10–12</td><td class="rest">60s</td><td class="tempo">3-0-X-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Y-T-W Raise (prone)</div><div class="ex-note">Lightweight — perfect form only</div></td><td class="sets-reps">3 × 10 each</td><td class="rest">45s</td><td class="tempo">2-1-2-0</td></tr>
+            <tr class="ex-row"><td><div class="ex-name">Hollow Body Hold</div></td><td class="sets-reps">4 × 20s</td><td class="rest">45s</td><td class="tempo">—</td></tr>
+          </tbody>
+        </table>
+        <div class="notes-box">
+          <div class="notes-title">Coach Notes</div>
+          <div class="notes-text">Saturday is about quality, not intensity. Strict press builds real shoulder strength — no cheating. Y-T-W is the most important shoulder health exercise in this program. Take it seriously.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 6/7 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number" style="color:#333">06</div>
+        <div class="day-info">
+          <div class="day-type">Sunday / Friday</div>
+          <div class="day-name" style="color:var(--gray)">Full Rest — Sleep, Eat, Recover</div>
+          <div class="day-tags">
+            <span class="tag tag-mobility">Rest</span>
+          </div>
+        </div>
+        <div class="day-toggle" style="opacity:0">▼</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Progression -->
+  <div class="section">
+    <div class="section-label">Monthly Plan</div>
+    <div class="section-title">Weekly Progression</div>
+    <div class="progression-grid">
+      <div class="prog-card">
+        <div class="prog-week">Week 1–2</div>
+        <div class="prog-title">Build</div>
+        <div class="prog-desc">Learn the movements. Focus on tempo and form. Keep loads moderate — 70% of max.</div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-week">Week 3–4</div>
+        <div class="prog-title">Load</div>
+        <div class="prog-desc">Add 2.5–5kg to main lifts. Increase jump height or box height. Push intensity to 80–85%.</div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-week">Week 5–6</div>
+        <div class="prog-title">Peak</div>
+        <div class="prog-desc">Test new maxes on squat and pull-up. Volume stays same — intensity peaks at 90%+.</div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-week">Week 7</div>
+        <div class="prog-title">Deload</div>
+        <div class="prog-desc">Drop sets by 1, reduce load 20%. Keep movements. Let the body absorb the work.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="border-top: 1px solid var(--border); padding-top: 40px; text-align: center;">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:900;letter-spacing:6px;color:var(--gold)">TITAN</div>
+    <div style="font-size:11px;letter-spacing:3px;color:var(--gray);margin-top:6px;text-transform:uppercase">Rise Like A Titan — Train Like An Athlete</div>
+  </div>
+
+</div>
+
+<script>
+function toggle(card) {
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.day-card').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
+</script>
+</body>
+</html>
